@@ -4,7 +4,7 @@
 // Stolpetykkelsen er fast (rundt 14 px) uansett antall rader, slik at figurene ser like ut på tvers av sidene.
 // Negative verdier tegnes mot venstre fra en nullinje. Verdien står til venstre for stolpen, men når
 // etiketten ligger over stolpen, står den til høyre for nullinjen så den ikke kolliderer med etiketten.
-import { Plot, tekst, register, spec } from './core.js';
+import { Plot, tekst, register, spec, tekstFarge } from './core.js';
 import { heltall, tall } from '../lib/format.js';
 
 const FARGE = f => (!f ? 'var(--muted-mark)' : f.startsWith('var(') || f.startsWith('color-mix') ? f : ({ accent: 'var(--accent)', ink: 'var(--ink)', neg: 'var(--neg)', pos: 'var(--pos)', warn: 'var(--warn)', muted: 'var(--muted-mark)' })[f] || `var(--${f})`);
@@ -69,7 +69,7 @@ register('hstolper', (el, width) => {
         Plot.barX(vals, { x: 'v', y: 'key', fill: r => FARGE(r.farge || (r.uthev ? 'accent' : s.farge)) }),
         ...[g.ref, ...(g.refs || [])].filter(Boolean).flatMap((r, ri) => [
           Plot.ruleX([r.v], { stroke: r.farge || 'var(--ink-3)', strokeDasharray: '3,3' }),
-          Plot.text([r.v], { x: d => d, frameAnchor: 'top', dy: ri % 2 ? -2 : -12, text: () => r.tekst, fill: r.farge || 'var(--ink-3)', fontSize: 11 }),
+          Plot.text([r.v], { x: d => d, frameAnchor: 'top', dy: ri % 2 ? -2 : -12, text: () => r.tekst, fill: tekstFarge(r.farge) || 'var(--ink-3)', fontSize: 11 }),
         ]),
         tekst(vals.filter(r => r.v >= 0), { x: 'v', y: 'key', text: r => etikett(r, overHer), dx: 6, textAnchor: 'start', fill: r => (r.uthev ? 'var(--ink)' : 'var(--ink-2)'), fontWeight: r => (r.uthev ? 600 : 400), fontSize: tett ? 10 : 11.5 }),
         tekst(vals.filter(r => r.v < 0), { x: overHer ? 0 : 'v', y: 'key', text: r => etikett(r, overHer), dx: overHer ? 6 : -6, textAnchor: overHer ? 'start' : 'end', fill: r => (r.uthev ? 'var(--ink)' : 'var(--ink-2)'), fontWeight: r => (r.uthev ? 600 : 400), fontSize: tett ? 10 : 11.5 }),

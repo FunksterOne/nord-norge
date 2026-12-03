@@ -29,6 +29,21 @@ export function base(opts = {}) {
 }
 export { Plot };
 
+// Tekstfarge til en linje- eller flatefarge. Gull, cyan, skifer, oransje og varselfargen er for lyse som tekst
+// på hvit bakgrunn, og dempet grå er for svak i begge temaer; de får egne teksttokener (tokens.css).
+const TEKSTTOKEN = {
+  'cat-3': 'cat-3-tekst', 'cat-4': 'cat-4-tekst', 'cat-5': 'cat-5-tekst', 'cat-6': 'cat-6-tekst',
+  'fy-nordland': 'cat-3-tekst', 'fy-troms': 'cat-5-tekst', 'fy-finnmark': 'cat-4-tekst', 'bane-tf': 'cat-6-tekst',
+  'nl': 'cat-3-tekst', 'tr': 'cat-5-tekst', 'fi': 'cat-4-tekst', 'gold': 'cat-5-tekst', 'syss': 'cat-5-tekst',
+  'warn': 'warn-tekst', 'amber': 'warn-tekst', 'muted-mark': 'ink-3', 'accent': 'accent-text', 'aurora': 'accent-text',
+};
+export function tekstFarge(c) {
+  if (!c || typeof c !== 'string') return c;
+  const m = c.match(/^var\(--([\w-]+)\)$/);
+  const navn = m ? m[1] : c;
+  return TEKSTTOKEN[navn] ? `var(--${TEKSTTOKEN[navn]})` : c;
+}
+
 // Plot.text der fontWeight kan variere per punkt. Plot godtar bare en fast fontWeight (en funksjon blir
 // gjort om til tekst og ignoreres av nettleseren), så dataene deles i ett merke per vekt.
 export function tekst(data, opts = {}) {

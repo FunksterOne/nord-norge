@@ -111,7 +111,7 @@ function fodteSeksjon(reg) {
 }
 
 // ─── Barn og unge ───
-const GR = [['b05', '0–5 år', 'cat-1'], ['b615', '6–15 år', 'accent'], ['b1619', '16–19 år', 'cat-3']];
+const GR = [['b05', '0–5 år', 'cat-5'], ['b615', '6–15 år', 'accent'], ['b1619', '16–19 år', 'cat-3']];
 
 function barnGraf(o, aar, til, opts = {}) {
   const fi = aar.indexOf(til);

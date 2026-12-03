@@ -25,7 +25,7 @@ register('mini', (el, width) => {
     marks: [
       s.signed && Plot.ruleY([0], { stroke: 'var(--line)' }),
       s.ref && s.ref.val != null && Plot.ruleY([s.ref.val], { stroke: 'var(--warn)', strokeWidth: 1 }),
-      s.ref && s.ref.val != null && Plot.text([s.ref.val], { y: d => d, frameAnchor: 'left', dx: 2, dy: -6, text: () => s.ref.label, fill: 'var(--warn)', fontSize: 10, textAnchor: 'start' }),
+      s.ref && s.ref.val != null && Plot.text([s.ref.val], { y: d => d, frameAnchor: 'left', dx: 2, dy: -6, text: () => s.ref.label, fill: 'var(--warn-tekst)', fontSize: 10, textAnchor: 'start' }),
       proj.length && Plot.ruleX([proj[0].x], { stroke: 'var(--ink-3)', strokeDasharray: '2,3' }),
       Plot.lineY(bench, { x: 'x', y: 'v', stroke: 'var(--ink-3)', strokeWidth: 1, strokeDasharray: '2,3' }),
       Plot.lineY(proj, { x: 'x', y: 'v', stroke: farge, strokeWidth: 1.8, strokeDasharray: '5,3' }),

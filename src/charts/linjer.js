@@ -4,7 +4,7 @@
 //                    stil:'linje'|'stiplet'|'område'|'stolpe', etikett:true, utenVerdi:false}],
 //   format:'tall'|'tall1'|'pst'|'indeks'|'endring'|'kr', null:false, iDag:2026, ref:[{y, tekst}],
 //   hoyde:320, xTicks:[…], xFormat:'aar'|'tekst', yTittel:'…', brudd:false (true = brutt linje ved manglende verdi) }
-import { Plot, tekst, base, register, spec } from './core.js';
+import { Plot, tekst, base, register, spec, tekstFarge } from './core.js';
 import { heltall, tall, endring, prosent } from '../lib/format.js';
 
 const FARGE = f => {
@@ -12,7 +12,7 @@ const FARGE = f => {
   if (f.startsWith('var(') || f.startsWith('#')) return f;
   return ({ accent: 'var(--accent)', ink: 'var(--ink)', neg: 'var(--neg)', pos: 'var(--pos)', warn: 'var(--warn)', muted: 'var(--muted-mark)' })[f] || `var(--${f})`;
 };
-const TEKSTFARGE = f => (f === 'accent' ? 'var(--accent-text)' : FARGE(f));
+const TEKSTFARGE = f => tekstFarge(FARGE(f));
 const FMT = {
   tall1: v => tall(v, 1), tall2: v => tall(v, 2),
   pst1: v => prosent(v, 1), pst0: v => prosent(v, 0), kr1000: v => `${heltall(v)} kr`,
@@ -72,7 +72,7 @@ register('linjer', (el, width) => {
   });
   (s.ref || []).forEach(r => {
     marks.push(Plot.ruleY([r.y], { stroke: 'var(--warn)', strokeWidth: 1.1 }));
-    if (r.tekst) marks.push(Plot.text([r.y], { y: d => d, frameAnchor: 'left', dx: 4, dy: -8, text: () => r.tekst, fill: 'var(--warn)', fontSize: 11, textAnchor: 'start' }));
+    if (r.tekst) marks.push(Plot.text([r.y], { y: d => d, frameAnchor: 'left', dx: 4, dy: -8, text: () => r.tekst, fill: 'var(--warn-tekst)', fontSize: 11, textAnchor: 'start' }));
   });
   s.serier.forEach((se, si) => {
     const d = rows.filter(r => r.si === si);

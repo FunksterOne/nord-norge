@@ -1,6 +1,6 @@
 // Befolkningsbaner (kommune/fylke/landsdel): total, dekomponering, forsørgerbyrde, aldring.
 // Leser de globale strukturene fra assets/data.js og assets/app.js (DATA, K, AGG, state, MW).
-import { Plot, tekst, base, register, spec } from './core.js';
+import { Plot, tekst, base, register, spec, tekstFarge } from './core.js';
 import { heltall, tall, endring } from '../lib/format.js';
 import { L } from '../lib/legacy.js';
 
@@ -109,7 +109,7 @@ function renderTot(el, width, k, o) {
       us && Plot.lineY(S('ukr'), { x: 'year', y: 'value', stroke: 'var(--cat-6)', strokeWidth: 2 }),
       Plot.lineY(S('main'), { x: 'year', y: 'value', stroke: 'var(--accent)', strokeWidth: 2.6 }),
       Plot.dot([{ year: 2026, value: k.pop }], { x: 'year', y: 'value', r: 4.5, fill: 'var(--accent)', stroke: 'var(--bg)', strokeWidth: 2 }),
-      tekst(placed, { x: 'year', y: 'y', text: 'text', fill: d => d.color, dx: 8, textAnchor: 'start', fontWeight: d => d.weight || 400, fontSize: 11.5 }),
+      tekst(placed, { x: 'year', y: 'y', text: 'text', fill: d => tekstFarge(d.color), dx: 8, textAnchor: 'start', fontWeight: d => d.weight || 400, fontSize: 11.5 }),
       Plot.ruleX(tipRows, Plot.pointerX({ x: 'year', stroke: 'var(--ink-3)', strokeOpacity: 0.6 })),
       Plot.dot(tipRows, Plot.pointerX({ x: 'year', y: 'yAnchor', r: 4, fill: 'var(--accent)', stroke: 'var(--bg)', strokeWidth: 2 })),
       Plot.tip(tipRows, Plot.pointerX({ x: 'year', y: 'yAnchor', title: d => `${d.year}\n${d.tekst}`, fill: 'var(--raised)', stroke: 'var(--line)', textPadding: 9, fontSize: 12 })),
@@ -174,7 +174,7 @@ function renderFb(el, width, k, o, sp = {}) {
       Plot.areaY(r, { x: 'year', y1: r0, y2: 'v', fill: 'var(--accent)', fillOpacity: 0.12 }),
       Plot.ruleY([r0], { stroke: 'var(--ink-3)', strokeDasharray: '2,3' }),
       sp.ref && Plot.ruleY([sp.ref], { stroke: 'var(--warn)', strokeWidth: 1.2 }),
-      sp.ref && Plot.text([sp.ref], { y: d => d, frameAnchor: 'right', dx: 52, dy: -8, text: () => `OECD 2050 ≈ ${sp.ref}`, fill: 'var(--warn)', fontSize: 11 }),
+      sp.ref && Plot.text([sp.ref], { y: d => d, frameAnchor: 'right', dx: 52, dy: -8, text: () => `OECD 2050 ≈ ${sp.ref}`, fill: 'var(--warn-tekst)', fontSize: 11 }),
       Plot.lineY(r, { x: 'year', y: 'v', stroke: 'var(--accent)', strokeWidth: 2.6 }),
       Plot.dot([r[0], r[r.length - 1]], { x: 'year', y: 'v', r: 4.5, fill: 'var(--accent)', stroke: 'var(--bg)', strokeWidth: 2 }),
       Plot.text([r[0]], { x: 'year', y: 'v', text: d => tall(d.v, 0), dy: -12, fill: 'var(--ink)', fontWeight: 600, fontSize: 13 }),

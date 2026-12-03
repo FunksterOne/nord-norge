@@ -41,6 +41,12 @@
   --cat-6: #F08A45;  /* oransje */
   --muted-mark: #3A5872;
   --grid: #16354C;
+  /* Tekstfarger til kategorifargene (etiketter i figurer). På mørk flate holder linjefargene selv. */
+  --cat-3-tekst: var(--cat-3);
+  --cat-4-tekst: var(--cat-4);
+  --cat-5-tekst: var(--cat-5);
+  --cat-6-tekst: var(--cat-6);
+  --warn-tekst: var(--warn);
 }
 
 /* ── Lys ─────────────────────────────────────────────────────── */
@@ -69,6 +75,12 @@
   --cat-6: #E0742C;
   --muted-mark: #B9C4D0;
   --grid: #EBEFF3;
+  /* Mørkere tekstvarianter, WCAG AA ≥ 4,5 på hvit og panel (linjefargene ligger på 2,3–3,6) */
+  --cat-3-tekst: #0A7896;  /* 5,07 på hvit */
+  --cat-4-tekst: #56687D;  /* 5,72 */
+  --cat-5-tekst: #8A6210;  /* 5,48 */
+  --cat-6-tekst: #B04E12;  /* 5,32 */
+  --warn-tekst: #8A5F10;   /* 5,64 (var #B07D1E, 3,62) */
 }
 
 /* ── Fylker og bane-farger (data, ikke pynt) ─────────────────── */

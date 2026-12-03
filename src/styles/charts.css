@@ -30,7 +30,7 @@
 .nn-kartmeny .nn-seg { margin: 0; }
 @media (max-width: 720px) { .nn-kartmeny { grid-template-columns: 1fr; gap: 4px; } .nn-kartmeny-t { margin-top: 8px; } }
 /* Fast linje under smale kart (erstatter det flytende tipset, som ble kuttet) */
-.nn-kart-info { min-height: 3.1em; margin: 4px 0 6px; padding: 7px 10px; border-left: 2px solid var(--accent); background: var(--raised); font-size: 13px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+.nn-kart-info { min-height: 3.1em; margin: 4px 0 6px; padding: 7px 10px; border-left: 2px solid var(--accent); background: var(--panel); font-size: 13px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
 .nn-kart-info b { font-weight: 600; }
 .nn-kart-info.tom { color: var(--ink-3); display: flex; align-items: center; }
 .nn-kart-info-sub { font-size: 12px; color: var(--ink-2); }

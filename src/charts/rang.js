@@ -1,6 +1,6 @@
 // Rangering av kommuner som loddrette stolper (lavest til venstre), med referanselinjer.
 // Spesifikasjon: { rader:[{nr, navn, fylke, v, note}], ref:[{y, tekst}], format:'kr'|'pst', uthev:nr }
-import { Plot, register, spec } from './core.js';
+import { Plot, register, spec, tekstFarge } from './core.js';
 import { heltall, tall, kortNavn } from '../lib/format.js';
 
 register('rang', (el, width) => {
@@ -22,7 +22,7 @@ register('rang', (el, width) => {
       Plot.barY(rader, { x: 'i', y1: lo - pad, y2: 'v', fill: r => (r.nr === s.uthev ? 'var(--accent)' : 'var(--muted-mark)') }),
       ...(s.ref || []).flatMap(r => [
         Plot.ruleY([r.y], { stroke: r.farge || 'var(--ink-2)', strokeDasharray: '4,3' }),
-        Plot.text([r.y], { y: d => d, frameAnchor: 'right', dx: 104, text: () => r.tekst, fill: r.farge || 'var(--ink-2)', fontSize: 11, textAnchor: 'end' }),
+        Plot.text([r.y], { y: d => d, frameAnchor: 'right', dx: 104, text: () => r.tekst, fill: tekstFarge(r.farge) || 'var(--ink-2)', fontSize: 11, textAnchor: 'end' }),
       ]),
       Plot.text(merk, { x: 'i', y: 'v', text: 'kort', dy: -8, fill: 'var(--ink-2)', fontSize: 10, rotate: n > 40 ? -40 : 0, textAnchor: n > 40 ? 'start' : 'middle' }),
       Plot.text(['← Lavest'], { x: () => rader[0].i, frameAnchor: 'bottom', dy: 16, text: d => d, textAnchor: 'start', fill: 'var(--ink-3)' }),
