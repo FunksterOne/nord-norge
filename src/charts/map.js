@@ -77,7 +77,7 @@ export const INDIKATORER = {
     kilde: 'Kilde: SSB 07459 og 14746 (MMMM), via fetch_fodsler.py.',
   },
   folketall: {
-    navn: 'Folketall', kort: 'Folketall',
+    navn: 'Folketall', kort: 'Folketall 1.1.2026',
     enhet: 'Folketall 1.1.2026 — sirkelflaten er proporsjonal med folketallet',
     verdi: k => k.pop, fmt: v => heltall(v), type: 'size',
   },
