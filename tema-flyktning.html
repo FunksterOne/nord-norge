@@ -258,9 +258,9 @@
   <h3 class="nn-h3" id="bosetting2027">Bosettingen i 2027</h3>
   <p class="nn-p" id="bosIntro"></p>
   <div class="pj-scroll"><table class="nn-tabell" id="bosTabell"></table></div>
-  <p class="nn-fig-enhet" id="bosKartTekst"></p>
   <figure class="nn-fig">
     <h3>IMDis anmodning om bosetting av flyktninger i 2027, per 1 000 innbyggere</h3>
+    <p class="nn-fig-enhet" id="bosKartTekst"></p>
     <div id="bosKart"></div>
   </figure>
 
@@ -597,7 +597,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('botidTekst').innerHTML =
     '1. januar 2026 hadde ' + pst(BT.nn[3], 1) + ' av innvandrerne i Nord-Norge bodd i Norge i ti år eller mer, mot ' + pst(BT.landet[3], 1) + ' i landet. I 2021 var tallene ' + tal(BT.nn[0], 1) + ' og ' + pst(BT.landet[0], 1) + '. ' +
     'Andelen er et bestandsmål, ikke bofasthet: den blir lav både når mange flytter ut og når mange nye kommer, og bosettingen av ukrainere siden 2022 trekker den ned. Botiden gjelder Norge, ikke kommunen. ' +
-    'Blant kommunene med minst 100 innvandrere er andelen høyest i ' + navnK(hoy) + ' (' + pst(BT.kommuner[hoy][3], 1) + ') og lavest i ' + navnK(lav) + ' (' + pst(BT.kommuner[lav][3], 1) + '). Klikk på en kommune for kommunesiden.';
+    'Blant kommunene med minst 100 innvandrere er andelen høyest i ' + navnK(hoy) + ' (' + pst(BT.kommuner[hoy][3], 1) + ') og lavest i ' + navnK(lav) + ' (' + pst(BT.kommuner[lav][3], 1) + '). Klikk på en kommune for kommunesiden. På mobil viser første trykk tallet og andre trykk åpner kommunesiden.';
   document.getElementById('botidKart').innerHTML = NN.placeholder('kart', {ind:'botid10'}, 560);
 
   // Akt 05 — flytteforbudet
