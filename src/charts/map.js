@@ -22,6 +22,14 @@ function robekStatus(nr) {
   return 'ikke';
 }
 
+// Endring i prosent fra siste faktiske 1. januar til 2050 for en serie i FODSEL_DATA.barn
+function endrFodsel(nr, serie) {
+  const B = L.FODSEL?.barn, o = B?.kommuner?.[String(nr)];
+  if (!o) return null;
+  const s = serie(o), i0 = B.aar.indexOf(B.faktiskTil), v0 = s[i0], v1 = s[s.length - 1];
+  return v0 ? (v1 / v0 - 1) * 100 : null;
+}
+
 export const INDIKATORER = {
   endring: {
     navn: 'Folketall 2026–2050', kort: 'Endring mot 2050',
@@ -53,6 +61,20 @@ export const INDIKATORER = {
     // Faste klasser: fargeprøver i forklaringen i stedet for en skala, så etikettene ikke kuttes i kanten på mobil
     fmt: v => `klasse ${v}`, type: 'sequential', klasser: [3, 4, 5, 6], utenStolpe: true,
     kilde: 'Kilde: SSB, sentralitetsindeks 2024 (KLASS 128), via fetch_eldre.py.',
+  },
+  barn015: {
+    navn: 'Barn 0–15 år mot 2050', kort: 'Barn 0–15 år, endring',
+    enhet: 'Endring i antall barn 0–15 år fra 1.1.2026 til 2050, SSB hovedalternativ (MMMM). Små kommuner gir store prosentvise utslag',
+    verdi: k => endrFodsel(k.nr, o => o.b05.map((v, i) => v + o.b615[i])),
+    fmt: v => endringPst(v, 1), type: 'diverging',
+    kilde: 'Kilde: SSB 07459 og 14746 (MMMM), via fetch_fodsler.py.',
+  },
+  kvinner2039: {
+    navn: 'Kvinner 20–39 år mot 2050', kort: 'Kvinner 20–39 år, endring',
+    enhet: 'Endring i antall kvinner 20–39 år fra 1.1.2026 til 2050, SSB hovedalternativ (MMMM). Små kommuner gir store prosentvise utslag',
+    verdi: k => endrFodsel(k.nr, o => o.k2039),
+    fmt: v => endringPst(v, 1), type: 'diverging',
+    kilde: 'Kilde: SSB 07459 og 14746 (MMMM), via fetch_fodsler.py.',
   },
   folketall: {
     navn: 'Folketall', kort: 'Folketall',
@@ -225,7 +247,7 @@ export const INDIKATORER = {
 
 // Gruppene i kartmenyen (hovedkartet på landsdels- og fylkessidene)
 const GRUPPER = [
-  ['Befolkning', ['endring', 'folketall', 'eldre', 'forsorg', 'innv', 'sentralitet']],
+  ['Befolkning', ['endring', 'folketall', 'eldre', 'forsorg', 'innv', 'sentralitet', 'barn015', 'kvinner2039']],
   ['Arbeid', ['syssRate', 'syssInnv', 'pendNetto', 'arbVekst', 'primaerAndel']],
   ['NAV', ['navLedige', 'navAap', 'navNedsatt', 'navUfore', 'navMinstepensjon']],
   ['Økonomi', ['skattAndel', 'skatteVekst', 'robek']],

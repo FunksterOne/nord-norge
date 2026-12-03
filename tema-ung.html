@@ -326,7 +326,9 @@ document.addEventListener('DOMContentLoaded', function(){
   })}], kilde: baro + ', s. ' + B.tjenester.side + '. Prosentpoeng: andel som mener tilbudet er viktig, minus andel som er fornøyd med tilstanden.'}, T.length * 34 + 40);
 
   // ─── Akt 05 ───
-  var FD = U.fodte, fa = FD.aar, j95 = fa.indexOf(1995), j15 = fa.indexOf(2015), jN = fa.length - 1;
+  // Fødte og døde fra FODSEL_DATA (fetch_fodsler.py), med dagens fylkesinndeling også bakover i tid
+  var FF = (typeof FODSEL_DATA !== 'undefined') ? FODSEL_DATA.fodte : null;
+  var FD = FF ? {aar: FF.aar, nn_fodte: FF.nn.fodte, nn_dode: FF.nn.dode, land_fodte: FF['0'].fodte, land_dode: FF['0'].dode} : U.fodte, fa = FD.aar, j95 = fa.indexOf(1995), j15 = fa.indexOf(2015), jN = fa.length - 1;
   var nnEnd95 = (FD.nn_fodte[jN] / FD.nn_fodte[j95] - 1) * 100, landEnd95 = (FD.land_fodte[jN] / FD.land_fodte[j95] - 1) * 100;
   var under = FD.nn_dode[jN] - FD.nn_fodte[jN];
   var BA = B.barn;
@@ -335,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function(){
     (under > 0 ? 'Samme år døde ' + f0(FD.nn_dode[jN]) + ' — ' + f0(under) + ' flere enn det ble født, mens landet hadde et fødselsoverskudd på ' + f0(FD.land_fodte[jN] - FD.land_dode[jN]) + '. ' : '') +
     'Når de unge selv skal forklare hvorfor folk får færre barn, peker de først på økonomien: ' + p0(BA.rader[0].nn) + ' mener store utgifter har stor betydning, og ' + p0(BA.rader[2].nn) + ' for lite økonomisk støtte. ' +
     p0(BA.rader[5].nn) + ' trekker fram at det er vanskelig å finne en stor nok bolig — i Bodø og Tromsø sju av ti. Bare ' + p0(BA.rader[9].nn) + ' oppgir hensynet til miljø og klima.';
-  document.getElementById('fodteGraf').innerHTML = NN.placeholder('linjer', {
+  document.getElementById('fodteGraf').innerHTML = (FF && NN.fodteDodeGraf) ? NN.fodteDodeGraf('nn', null, {xTicks:[1995,2005,2015,2025]}) : NN.placeholder('linjer', {
     x: fa,
     serier: [
       {navn:'Døde', kort:'Døde', data:FD.nn_dode, farge:'muted'},

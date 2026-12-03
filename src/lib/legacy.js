@@ -20,6 +20,7 @@ export const L = {
   get GJELD() { return typeof GJELD_DATA !== 'undefined' ? GJELD_DATA : null; },
   get PENSJON() { return typeof PENSJON_DATA !== 'undefined' ? PENSJON_DATA : null; },
   get UNG() { return typeof UNG_DATA !== 'undefined' ? UNG_DATA : null; },
+  get FODSEL() { return typeof FODSEL_DATA !== 'undefined' ? FODSEL_DATA : null; }, // eslint-disable-line no-undef
   get BOFAST() { return typeof BOFAST_DATA !== 'undefined' ? BOFAST_DATA : null; },
   get HELSE() { return typeof HELSE_DATA !== 'undefined' ? HELSE_DATA : null; },
   get ELDRE() { return typeof ELDRE_DATA !== 'undefined' ? ELDRE_DATA : null; },

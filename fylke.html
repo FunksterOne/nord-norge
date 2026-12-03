@@ -586,7 +586,8 @@ document.addEventListener('DOMContentLoaded', function(){
       '<section class="exhibit"><div class="kicker">Befolkningspyramiden · ' + fylke + ' 2000–2050</div>' +
       '<h2 class="exhibit-h" data-pyr-tittel>Befolkningspyramiden for ' + fylke + '</h2>' +
       '<p class="exhibit-lede">Trykk «Spill av» for å se aldersprofilen endre seg år for år. Det svarte omrisset er dagens befolkning.</p>' +
-      NN.placeholder('pyramide', {id: fylke.toLowerCase()}, 520) + '</section>';
+      NN.placeholder('pyramide', {id: fylke.toLowerCase()}, 520) + '</section>' +
+      (NN.fodselKort ? NN.fodselKort(fylke) : '');
   }
 
   // Erstatt "Nord-Norge"/"landsdelen" i titler og hint-tekster med valgt fylke.

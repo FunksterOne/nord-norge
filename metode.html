@@ -82,7 +82,8 @@
       <tr><td class="kode">14746</td><td>Befolkningsframskriving, MMMM-banen og lav- og høybanen (2026-årgangen)</td><td>2026–2050</td></tr>
       <tr><td class="kode">09817</td><td>Innvandrere og norskfødte med innvandrerforeldre, etter opprinnelsesland</td><td>2026</td></tr>
       <tr><td class="kode">11607</td><td>Sysselsetting etter landgruppe, alder 20–66</td><td>4. kv. 2025</td></tr>
-      <tr><td class="kode">06913</td><td>Befolkningskomponenter (fødte, døde, nettoflytting); fødte og døde i landsdelen brukes fra 1995</td><td>1995–2025</td></tr>
+      <tr><td class="kode">06913</td><td>Befolkningskomponenter (fødte, døde, nettoflytting); fødte og døde per fylke og i landsdelen brukes fra 1995, med dagens fylkesinndeling også bakover i tid</td><td>1995–2025</td></tr>
+      <tr><td class="kode">04232</td><td>Samlet fruktbarhetstall per fylke og for landet</td><td>2005–2025</td></tr>
       <tr><td class="kode">09588</td><td>Innenlands flyttinger</td><td>2002–2025</td></tr>
       <tr><td class="kode">11366</td><td>Ukrainske statsborgere</td><td>2022–2025</td></tr>
       <tr><td class="kode">07984</td><td>Sysselsatte etter alder (seks grupper), kjønn og næring, bosted og arbeidssted</td><td>2020–2025</td></tr>
@@ -343,6 +344,19 @@
     <li><span class="norm-tag">Microdata</span> <b>Leger og sykepleiere etter fødeland</b> (2015, 2019 og 2025) og arbeidsinnvandrere i bygg og anlegg er KPBs beregninger på Microdata.no og kan ikke etterprøves med åpne data. Tallene henger sammen med rapportens egne summer (14,3 % vekst i alt, 36 % for utenlandsfødte).</li>
   </ul>
   <p><b>Forbehold.</b> Regnskapsutvalget utelater de minste selskapene og selskaper med hovedkontor utenfor landsdelen. Investeringstelleren (850 milliarder kroner) og anslaget om 150 milliarder kroner i investeringer som kan bli forsinket av Statnetts stans, er gjengitt fra rapporten og ikke kontrollert. Statnetts stans for nytt forbruk over 5 MW nord for Svartisen er kontrollert mot Statnetts nyhet 22. april 2026. Rapporten har to feil som ikke påvirker tallene her: ROBEK-avsnittet sier «én i Troms», men lister Kåfjord og Tromsø, og fylkesfaktaen for Troms sier «5 av 11 tromskommuner», men Troms har 21 kommuner.</p>
+</div>
+
+<div class="metode-card" id="fruktbarhet">
+  <h2>Fødsler, fruktbarhet og barnetall</h2>
+  <p class="hint">Brukes i Befolkning-fanen på <a href="nord-norge.html">landsdelssiden</a> og fylkessidene, i Sammensetning-fanen på kommunesidene, i akt 05 på temasiden <a href="tema-ung.html">Ung i nord</a>, i akt 04 på <a href="tema-kvinneflukt.html">Kvinneflukten</a> og i kartlagene «Barn 0–15 år mot 2050» og «Kvinner 20–39 år mot 2050». Tallene bygges med <code>fetch_fodsler.py</code> direkte fra SSB og ble sist hentet 3. desember 2026.</p>
+  <ul>
+    <li><span class="norm-tag">Fruktbarhet</span> <b>Samlet fruktbarhetstall</b> fra SSB 04232, 2005–2025. Troms og Finnmark har skiftet regionkode to ganger: 19 Troms og 20 Finnmark til 2019, 54 Troms og Finnmark 2020–2023, 55 Troms og 56 Finnmark fra 2024. Seriene er ikke skjøtt. Figurene bryter linjene for Troms og Finnmark 2020–2023 og viser det felles tallet stiplet.</li>
+    <li><span class="norm-tag">Fødte og døde</span> <b>Levendefødte og døde per fylke</b> fra SSB 06913 med kodelisten «Fylker 2024, sammenslåtte tidsserier» (<code>agg_KommFylkerHist</code>). Seriene følger dagens fylkesgrenser også bakover i tid. Summen for Nord-Norge er identisk med summen av fylkene etter inndelingen som gjaldt hvert år, for alle år 1995–2025.</li>
+    <li><span class="norm-tag">Barn og unge</span> <b>0–5, 6–15 og 16–19 år, og kvinner og menn 20–39 år per kommune</b>, faktisk 2000–2026 fra SSB 07459 (2024-inndelingen) og framskrevet 2027–2050 fra SSB 14746 i hovedalternativet (MMMM) og i lav (LLML) og høy (HHMH) nasjonal vekst. Aldersgruppene følger SSBs funksjonelle inndeling i 14746. Narvik og Hamarøy er rekonstruert før 2020 ved å fordele Tysfjord med andelen som gikk til Narvik i 2020, per kjønn og aldersgruppe.</li>
+  </ul>
+  <p><b>Forbehold om fruktbarhet i framskrivingen.</b> Spennet mellom lav og høy nasjonal vekst i SSB 14746 er ikke et rent fruktbarhetsspenn. Lav nasjonal vekst (LLML) har både lav fruktbarhet, lav levealder og lav innvandring, og høy nasjonal vekst (HHMH) har høye verdier for alle tre. SSB publiserer ingen regional bane der bare fruktbarheten endres. Dashbordet lager derfor ingen egen bane for lav fruktbarhet, men viser hva hovedalternativet forutsetter. I 2026-årgangen stiger den samlede fruktbarheten i landet fra 1,48 i 2025 til 1,56 i 2030 og 1,63 fra 2035 (SSB 14743).</p>
+  <div data-fodsel="framskr"></div>
+  <p><b>Andre forbehold.</b> Små kommuner gir store prosentvise utslag, særlig for barn 0–5 år, der noen få fødsler endrer tallet merkbart. Samlet fruktbarhet er et periodemål: det sier hvor mange barn en kvinne ville fått med årets fruktbarhet etter alder, ikke hvor mange barn kvinnene faktisk ender med. Fødsler blir utsatt når mødrene blir eldre, og da faller periodemålet midlertidig selv om det endelige barnetallet faller mindre.</p>
 </div>
 
 <div class="metode-card" id="eldreomsorg">

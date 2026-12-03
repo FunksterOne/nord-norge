@@ -721,7 +721,8 @@ document.addEventListener('DOMContentLoaded', function(){
     var pyrHTML = pyrId && window.NN ?
       '<div class="card" style="margin-bottom:18px"><div class="ch"><h3 data-pyr-tittel>Befolkningspyramide 2000–2050</h3></div>' +
       '<p class="hint" style="margin:0 0 10px;font-size:12px">Trykk «Spill av» eller dra i glidebryteren. Omrisset viser dagens befolkning, slik at endringen mot hvert år blir synlig.</p>' +
-      NN.placeholder('pyramide', {id: pyrId}, 520) + '</div>' : '';
+      NN.placeholder('pyramide', {id: pyrId}, 520) + '</div>' +
+      (NN.barnKort ? NN.barnKort(k.nr, k.pop) : '') : '';
     host.innerHTML = pyrHTML +
       '<div class="bf-panel">'+
         // Modus-bryter + graf

@@ -14,7 +14,7 @@ const FARGE = f => {
 };
 const TEKSTFARGE = f => (f === 'accent' ? 'var(--accent-text)' : FARGE(f));
 const FMT = {
-  tall1: v => tall(v, 1),
+  tall1: v => tall(v, 1), tall2: v => tall(v, 2),
   pst1: v => prosent(v, 1), pst0: v => prosent(v, 0), kr1000: v => `${heltall(v)} kr`,
   tall: v => heltall(v), indeks: v => tall(v, 0), pst: v => prosent(v, 1),
   endring: v => endring(Math.round(v), 0), kr: v => `${heltall(v)} kr`,
@@ -23,6 +23,7 @@ const FMT = {
 const pstAkse = v => `${tall(v, Math.abs(v - Math.round(v)) > 1e-9 ? 1 : 0)} %`;
 const AKSE = {
   tall1: v => tall(v, Math.abs(v - Math.round(v)) > 1e-9 ? 1 : 0),
+  tall2: v => tall(v, Math.abs(v * 10 - Math.round(v * 10)) > 1e-9 ? 2 : 1),
   pst1: pstAkse, pst0: v => `${tall(v, 0)} %`, kr1000: v => heltall(v),
   tall: v => heltall(v), indeks: v => tall(v, 0), pst: pstAkse,
   endring: v => endring(v, 0), kr: v => heltall(v),
