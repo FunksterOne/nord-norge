@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('bosTabell').innerHTML =
     '<thead><tr><th></th><th style="text-align:right">Anmodning 2026</th><th style="text-align:right">Vedtak 2026</th><th style="text-align:right">Anmodning 2027</th><th style="text-align:right">Endring i anmodningen</th></tr></thead><tbody>' +
     ['Nordland', 'Troms', 'Finnmark'].map(function(f){ return rad(f, AN.fylker[f]); }).join('') + rad('Nord-Norge', AN.nn, true) + rad('Landet', AN.landet) + '</tbody>';
-  document.getElementById('bosKartTekst').innerHTML = 'Anmodningen for 2027 per 1 000 innbyggere. Kommuner uten anmodning har den lyseste fargen. Pek på en kommune for tall, og klikk for kommunesiden. Kilde: ' + AN.kilde + '.';
+  document.getElementById('bosKartTekst').innerHTML = 'Anmodningen for 2027 per 1 000 innbyggere. Kommuner uten anmodning har den lyseste fargen. Pek på en kommune for tall, og klikk for kommunesiden. På mobil viser første trykk tallet og andre trykk åpner kommunesiden. Kilde: ' + AN.kilde + '.';
   document.getElementById('bosKart').innerHTML = NN.placeholder('kart', {ind:'bos2027'}, 560);
 });
 </script>
