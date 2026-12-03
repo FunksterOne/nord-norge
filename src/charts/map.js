@@ -348,9 +348,18 @@ function render(el, width) {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', `Kart over kommunene i Nord-Norge: ${def.enhet}`);
   }
+  // Berøring på smale kart: første trykk viser kommunen i infolinjen, nytt trykk på samme kommune åpner
+  // kommunesiden. Mus åpner som før med ett klikk. Plot lar valget stå etter et berøringstrykk.
+  let pekertype = 'mouse', bekreftet = null;
+  const toTrykk = () => smal && !s.noclick && pekertype !== 'mouse';
+  ['pointerover', 'pointerdown', 'pointermove'].forEach(t => fig.addEventListener(t, e => { pekertype = e.pointerType || 'mouse'; }, true));
   if (!s.noclick) {
     fig.style.cursor = 'pointer';
-    fig.addEventListener('click', () => { const v = fig.value; if (v && v.nr) location.href = `kommune.html?k=${v.nr}`; });
+    fig.addEventListener('click', () => {
+      const v = fig.value; if (!v || !v.nr) return;
+      if (toTrykk() && bekreftet !== v.nr) { bekreftet = v.nr; return; }
+      location.href = `kommune.html?k=${v.nr}`;
+    });
   }
 
   // Fast linje under smale kart: kommunen i fet skrift og verdien, deretter fylke, region og folketall
@@ -368,7 +377,13 @@ function render(el, width) {
       const l1 = document.createElement('div'), b = document.createElement('b');
       b.textContent = navn; l1.append(b, ` · ${verdi}`);
       const l2 = document.createElement('div'); l2.className = 'nn-kart-info-sub'; l2.textContent = resten.join(' · ');
-      info.classList.remove('tom'); info.replaceChildren(l1, l2);
+      const linjer = [l1, l2];
+      if (toTrykk()) {
+        const l3 = document.createElement('a'); l3.className = 'nn-kart-info-lenke';
+        l3.href = `kommune.html?k=${d.nr}`; l3.textContent = 'Trykk igjen, eller her, for å åpne kommunesiden →';
+        linjer.push(l3);
+      }
+      info.classList.remove('tom'); info.replaceChildren(...linjer);
     });
   }
 
