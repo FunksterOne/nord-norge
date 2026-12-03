@@ -316,6 +316,7 @@ function render(el, width) {
   };
 
   const isSize = def.type === 'size';
+  const smal = mapW < 480;
   const marks = [
     Plot.geo(geoAll, {
       fill: isSize ? css('--panel') : (f => f.properties.v == null ? css('--panel') : f.properties.v),
@@ -327,7 +328,11 @@ function render(el, width) {
     Plot.geo(outline, { stroke: css('--ink-3'), strokeWidth: 0.6 }),
     isSize && Plot.dot(centroids, Plot.centroid({ geometry: d => d.f, r: d => d.v, fill: css('--accent'), fillOpacity: 0.55, stroke: css('--accent-text'), strokeWidth: 0.8 })),
     hl && Plot.geo([hl], { stroke: css('--accent-text'), strokeWidth: 2.8, fill: 'none' }),
-    Plot.tip(centroids, Plot.pointer(Plot.centroid({ geometry: d => d.f, title: tipText, fill: css('--raised'), stroke: css('--line'), textPadding: 9, fontSize: 12 }))),
+    // Smale kart: tipset er bredere enn halve kartet og blir kuttet. Der markeres kommunen med en ring,
+    // og teksten vises i en fast linje under kartet (se info nedenfor).
+    smal
+      ? Plot.dot(centroids, Plot.pointer(Plot.centroid({ geometry: d => d.f, r: 5, fill: 'none', stroke: css('--accent-text'), strokeWidth: 2 })))
+      : Plot.tip(centroids, Plot.pointer(Plot.centroid({ geometry: d => d.f, title: tipText, fill: css('--raised'), stroke: css('--line'), textPadding: 9, fontSize: 12 }))),
   ].filter(Boolean);
 
   const fig = Plot.plot({
@@ -346,6 +351,25 @@ function render(el, width) {
   if (!s.noclick) {
     fig.style.cursor = 'pointer';
     fig.addEventListener('click', () => { const v = fig.value; if (v && v.nr) location.href = `kommune.html?k=${v.nr}`; });
+  }
+
+  // Fast linje under smale kart: kommunen i fet skrift og verdien, deretter fylke, region og folketall
+  let info = null;
+  if (smal) {
+    info = document.createElement('div');
+    info.className = 'nn-kart-info';
+    info.setAttribute('aria-live', 'polite');
+    const tom = () => { info.textContent = 'Velg en kommune i kartet for å se tallet.'; info.classList.add('tom'); };
+    tom();
+    fig.addEventListener('input', () => {
+      const d = fig.value;
+      if (!d || !d.k) return tom();
+      const [navn, verdi, ...resten] = tipText(d).split('\n');
+      const l1 = document.createElement('div'), b = document.createElement('b');
+      b.textContent = navn; l1.append(b, ` · ${verdi}`);
+      const l2 = document.createElement('div'); l2.className = 'nn-kart-info-sub'; l2.textContent = resten.join(' · ');
+      info.classList.remove('tom'); info.replaceChildren(l1, l2);
+    });
   }
 
   const out = [];
@@ -372,10 +396,10 @@ function render(el, width) {
   if (side || s.rank) {
     const grid = document.createElement('div');
     grid.className = 'nn-kart-grid';
-    const left = document.createElement('div'); left.appendChild(fig);
+    const left = document.createElement('div'); left.append(...[fig, info].filter(Boolean));
     grid.append(left, rankPanel(def, ind, geoAll.features, s));
     out.push(grid);
-  } else out.push(fig);
+  } else out.push(...[fig, info].filter(Boolean));
   const src = document.createElement('div'); src.className = 'nn-source';
   src.textContent = (def.kilde || 'Kilde: SSB (folketall, framskriving 14746, innvandring 09817), KDD (ROBEK).') + ' Kart: Kartverket, CC BY 4.0. Tykk linje = fylkesgrense, tynn = regiongrense (SØA 2026).';
   out.push(src);
